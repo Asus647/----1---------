@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotify TCP Clone</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🎵 TCP Spotify</h1>
+        
+        <div class="main-panel">
+            <!-- Левая панель: треки -->
+            <div class="left-panel">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                    <h2>Все треки</h2>
+                    <button onclick="refreshLibrary()" style="background-color: #333;">🔄 Обновить</button>
+                </div>
+                <ul class="song-list" id="songList">
+                    <!-- Сюда JS подгрузит треки -->
+                </ul>
+                
+                <div class="liked-section">
+                    <h2>❤️ Любимые треки</h2>
+                    <div id="likedList">
+                        <div class="empty-message">Нет любимых треков</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Правая панель: плейлисты -->
+            <div class="right-panel">
+                <h2>📀 Плейлисты</h2>
+                
+                <div class="playlist-controls">
+                    <input type="text" id="playlistName" placeholder="Название нового плейлиста">
+                    <button onclick="createPlaylist()">Создать</button>
+                </div>
+                
+                <div class="playlist-list" id="playlistList">
+                    <!-- Список плейлистов -->
+                </div>
+                
+                <div class="playlist-content" id="playlistContent">
+                    <div class="empty-message">Выберите плейлист</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="status" id="status">
+            Ожидание подключения...
+        </div>
+    </div>
+
+    <!-- Аудиоплеер -->
+    <div class="audio-player">
+        <div class="now-playing">
+            <span class="song-title" id="nowPlayingTitle">Не выбрано</span>
+            <span class="song-artist" id="nowPlayingArtist">-</span>
+        </div>
+        
+        <div class="player-controls">
+            <button class="control-btn play-pause-btn" onclick="togglePlay()">▶️</button>
+                <div class="progress-bar">
+                    <span id="currentTime">0:00</span>
+                    <input type="range" 
+                        class="progress-slider" 
+                        id="progressSlider" 
+                        value="0" 
+                        min="0" 
+                        max="100"
+                        onmousedown="startSeek()"
+                        oninput="seeking()"
+                        onchange="endSeek()">
+                    <span id="duration">0:00</span>
+                </div>
+        </div>
+        
+        <div class="volume-control">
+            <span>🔊</span>
+            <input type="range" class="volume-slider" id="volumeSlider" value="50" min="0" max="100" onchange="setVolume()" oninput="setVolume()">
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

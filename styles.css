@@ -1,0 +1,352 @@
+/* styles.css */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #000000;
+    color: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    padding-bottom: 100px; /* Отступ для плеера */
+}
+
+.container {
+    max-width: 1200px;
+    width: 100%;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #1DB954;
+    font-size: 3rem;
+}
+
+h2 {
+    margin-bottom: 15px;
+    color: #1DB954;
+    font-size: 1.5rem;
+}
+
+h3 {
+    margin: 10px 0;
+    color: #b3b3b3;
+}
+
+.main-panel {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.left-panel, .right-panel {
+    background-color: #121212;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+
+/* Список треков */
+.song-list {
+    list-style: none;
+    margin-bottom: 20px;
+}
+
+.song-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    border-bottom: 1px solid #282828;
+    transition: background-color 0.3s;
+}
+
+.song-item:hover {
+    background-color: #282828;
+    border-radius: 5px;
+}
+
+.song-info {
+    display: flex;
+    flex-direction: column;
+    flex: 2;
+}
+
+.song-title {
+    font-weight: bold;
+    color: #fff;
+    font-size: 1.1rem;
+}
+
+.song-artist {
+    font-size: 0.9rem;
+    color: #b3b3b3;
+}
+
+.song-duration {
+    font-size: 0.8rem;
+    color: #666;
+    margin-left: 10px;
+}
+
+.song-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+button {
+    background-color: #1DB954;
+    color: black;
+    font-weight: bold;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 0.8rem;
+    white-space: nowrap;
+}
+
+button:hover {
+    background-color: #1ed760;
+    transform: scale(1.05);
+}
+
+.play-button {
+    background-color: #fff;
+    color: black;
+    padding: 8px 15px;
+}
+
+.play-button:hover {
+    background-color: #1DB954;
+}
+
+.play-button.playing {
+    background-color: #1DB954;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+/* Секция лайков */
+.liked-section {
+    margin-top: 30px;
+    border-top: 1px solid #282828;
+    padding-top: 20px;
+}
+
+.liked-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    background-color: #1a1a1a;
+    margin: 5px 0;
+    border-radius: 5px;
+    border-left: 3px solid #1DB954;
+}
+
+.liked-item .song-info {
+    flex: 1;
+}
+
+/* Плейлисты */
+.playlist-controls {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.playlist-controls input {
+    flex: 1;
+    padding: 10px;
+    border-radius: 20px;
+    border: none;
+    background-color: #282828;
+    color: white;
+}
+
+.playlist-controls input:focus {
+    outline: 2px solid #1DB954;
+}
+
+.playlist-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.playlist-btn {
+    background-color: #333;
+    color: white;
+}
+
+.playlist-btn.active {
+    background-color: #1DB954;
+    color: black;
+}
+
+.playlist-content {
+    margin-top: 20px;
+    padding: 15px;
+    background-color: #1a1a1a;
+    border-radius: 10px;
+    min-height: 100px;
+}
+
+.empty-message {
+    color: #666;
+    text-align: center;
+    padding: 20px;
+}
+
+.status {
+    text-align: center;
+    margin-top: 20px;
+    padding: 10px;
+    border-radius: 5px;
+    background-color: #282828;
+}
+
+/* Аудиоплеер внизу */
+.audio-player {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-color: #181818;
+    border-top: 1px solid #282828;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+}
+
+.now-playing {
+    display: flex;
+    flex-direction: column;
+    min-width: 200px;
+}
+
+.now-playing .song-title {
+    font-size: 1rem;
+    color: #fff;
+}
+
+.now-playing .song-artist {
+    font-size: 0.8rem;
+    color: #b3b3b3;
+}
+
+.player-controls {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    flex: 1;
+    justify-content: center;
+}
+
+.control-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 5px 10px;
+}
+
+.control-btn:hover {
+    color: #1DB954;
+    transform: none;
+    background: none;
+}
+
+.volume-control {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 150px;
+}
+
+.volume-control span {
+    color: #b3b3b3;
+    font-size: 1.2rem;
+}
+
+.volume-slider {
+    width: 100px;
+    height: 5px;
+    -webkit-appearance: none;
+    background: #4f4f4f;
+    border-radius: 5px;
+    outline: none;
+}
+
+.volume-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: #1DB954;
+    cursor: pointer;
+}
+
+.volume-slider::-moz-range-thumb {
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: #1DB954;
+    cursor: pointer;
+    border: none;
+}
+
+.volume-slider:hover {
+    background: #666;
+}
+
+.progress-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #b3b3b3;
+    font-size: 0.8rem;
+}
+
+.progress-slider {
+    width: 300px;
+    height: 5px;
+    -webkit-appearance: none;
+    background: #4f4f4f;
+    border-radius: 5px;
+    outline: none;
+}
+
+.progress-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #1DB954;
+    cursor: pointer;
+}
+
+.no-track {
+    color: #666;
+    font-style: italic;
+}
